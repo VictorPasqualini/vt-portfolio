@@ -1,0 +1,160 @@
+/*
+ * Shared layout for resume-en.html and curriculo-pt.html.
+ * Rendered to PDF by scripts/render-resume.mjs (headless Edge/Chrome).
+ * The whole résumé is meant to fit one A4 page: check the page count after
+ * every content change (the script prints it).
+ */
+@page {
+  size: A4;
+  margin: 11mm 13mm 10mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: Cambria, 'Times New Roman', serif;
+  font-size: 9.2pt;
+  line-height: 1.24;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header h1 {
+  font-size: 17pt;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+header .headline {
+  font-size: 10pt;
+  font-weight: bold;
+  color: #000;
+  margin-top: 1pt;
+}
+
+header .contact {
+  margin-top: 2pt;
+  color: #000;
+}
+
+header .contact span + span::before {
+  content: '·';
+  margin: 0 5pt;
+  color: #000;
+}
+
+section {
+  margin-top: 6.5pt;
+}
+
+h2 {
+  font-size: 10.5pt;
+  color: #000;
+  border-bottom: 0.6pt solid #000;
+  padding-bottom: 1pt;
+  margin-bottom: 3pt;
+}
+
+p.summary {
+  text-align: justify;
+}
+
+.job + .job {
+  margin-top: 4pt;
+}
+
+.job-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6pt;
+}
+
+.job-head .role {
+  font-weight: bold;
+}
+
+.job-head .company {
+  font-weight: bold;
+  color: #000;
+}
+
+.job-head .via {
+  font-weight: normal;
+  color: #000;
+}
+
+.job-head .period {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #000;
+  font-size: 8.8pt;
+}
+
+.job ul {
+  margin-top: 1pt;
+  padding-left: 11pt;
+}
+
+.job li {
+  text-align: justify;
+}
+
+.job li + li {
+  margin-top: 0.6pt;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: 14pt;
+}
+
+.edu-item + .edu-item {
+  margin-top: 1.5pt;
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 54pt 1fr;
+}
+
+.edu-item .when {
+  color: #000;
+}
+
+.edu-item .school {
+  font-weight: bold;
+}
+
+.skills div + div {
+  margin-top: 0.8pt;
+}
+
+.skills b {
+  color: #000;
+}
+
+.plain-list div + div {
+  margin-top: 1.5pt;
+}
+
+h2.sub {
+  margin-top: 5pt;
+}
+
+/* Role and company are both bold black, so a dot keeps them apart. */
+.job-head .company::before {
+  content: '·';
+  font-weight: normal;
+  margin-right: 6pt;
+}
