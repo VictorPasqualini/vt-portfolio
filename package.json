@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "og": "node scripts/render-og.mjs"
+    "og": "node scripts/render-og.mjs",
+    "resume": "node scripts/render-resume.mjs"
   },
   "dependencies": {
     "hurcane-react": "^0.2.4",

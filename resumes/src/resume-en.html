@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume - Victor Ramos Pasqualini</title>
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+<header>
+  <h1>Victor Ramos Pasqualini</h1>
+  <div class="contact">
+    <span>(11) 99735-6148</span><span>victor.pasqualini@outlook.com</span><span>São Paulo, Brazil</span><span>27/06/2002</span>
+  </div>
+  <div class="contact">
+    <span><a href="https://victorpasqualini.com">victorpasqualini.com</a></span><span><a href="https://linkedin.com/in/victor-pasqualini">linkedin.com/in/victor-pasqualini</a></span><span><a href="https://github.com/VictorPasqualini">github.com/VictorPasqualini</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">Data Engineer with 5+ years designing and running data pipelines and lakehouses on AWS, GCP and Databricks. Specialized in legacy migration (mainframe and on-premise Hadoop to the cloud), batch, streaming and CDC processing with Spark, Flink and Kafka, and curated datasets for analytics and Machine Learning, with a focus on data quality, integrity and availability.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Performance Specialist</span><span class="company">Órigo Energia</span><span class="period">Dec 2026 – present</span></div>
+    <ul>
+      <li>Leading the data architecture of the photovoltaic generation performance platform: an end-to-end lakehouse on Databricks with Unity Catalog (governance, lineage, access control) and Delta Lake pipelines in a medallion architecture.</li>
+      <li>Processing generation, telemetry and operational data with PySpark and Python (DuckDB, Polars, Pandas); modeling solar KPIs such as energy yield, performance ratio and availability, and curated feature datasets for Machine Learning.</li>
+      <li>Leading technical decisions on tools, standards and data quality, working with business and energy specialists.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Data Specialist</span><span class="company">Serasa Experian <span class="via">via ACT Digital</span></span><span class="period">Aug 2025 – Nov 2026</span></div>
+    <ul>
+      <li>Migrated a critical daily positional-file process from the mainframe (COBOL, DB2) to AWS: an end-to-end batch, streaming and CDC pipeline, with positional files and Parquet in raw, Apache Iceberg in silver and gold, and DocumentDB serving a client-report API.</li>
+      <li>Spark Scala on EMR, Python (Polars, DuckDB, Pandas), Flink and MSK (Kafka), Lambda and SQS orchestrated with Airflow, Aurora/PostgreSQL, DynamoDB and Athena; IaC with Terraform, Terragrunt and CloudFormation, CI/CD on Bitbucket, observability with Datadog, Grafana and CloudWatch.</li>
+      <li>Technical reference for the team, coordinating work with 4 QA engineers; received the team recognition award twice.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Data Engineer III</span><span class="company">Vert Capital <span class="via">via Stech Soluções</span></span><span class="period">Apr 2025 – Aug 2026</span></div>
+    <ul>
+      <li>Maintained a Databricks ecosystem (DLT, Unity Catalog, Delta Lake) at 90% SLA, cut batch PySpark processing time by 40% through query optimization, and built a new end-to-end pipeline with PySpark, Kafka and APIs.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Data Engineer II</span><span class="company">Stech Soluções</span><span class="period">Nov 2024 – May 2025</span></div>
+    <ul>
+      <li>End-to-end GCP ingestion pipeline from multiple sources (Cloud Storage, BigQuery, Compute Engine), with DuckDB data quality checks on Cloud Functions and Composer (Airflow) automation.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Data Engineer I</span><span class="company">SPC Brasil</span><span class="period">Aug 2022 – Aug 2025</span></div>
+    <ul>
+      <li>Data lake processing 20+ TB daily: Spark Scala and Spark Java pipelines turning high volumes of daily XML files into curated silver and gold layers (Parquet, Avro, Delta), with Kafka streaming, Sqoop ingestion and 100+ daily Control-M jobs.</li>
+      <li>Apache NiFi enrichment flows from Salesforce and CSV sources to the Salesforce API and Parquet datasets for Machine Learning.</li>
+      <li>Migrated on-premise processes to AWS with PySpark on Glue and EMR (S3, Glue Catalog, Athena), EventBridge, Lambda and Airflow workflows, and Terraform for IAM, Secrets Manager and CloudWatch.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><span class="role">Data Engineering Intern</span><span class="company">SPC Brasil</span><span class="period">Sep 2021 – Aug 2022</span></div>
+    <ul>
+      <li>Maintained Hadoop data lake tables (cleaning, partition compaction), validated data in Hive and Impala on Hue and built CSV client reports; Python (Pandas) and Shell/Bash scripts for integrity checks, historical reprocessing and Control-M troubleshooting.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="columns">
+  <div>
+    <h2>Education</h2>
+    <div class="edu-item"><span class="when">2025 – 2026</span><span><span class="school">Inbix Academy</span>, MBA in AI for Innovation</span></div>
+    <div class="edu-item"><span class="when">2024 – 2025</span><span><span class="school">FIAP</span>, MBA in Data Engineering</span></div>
+    <div class="edu-item"><span class="when">2020 – 2022</span><span><span class="school">FATEC São Paulo</span>, Bachelor's in Systems Analysis and Development</span></div>
+    <div class="edu-item"><span class="when">2017 – 2019</span><span><span class="school">ETEC Jardim Ângela</span>, Technical in Computer Science (integrated high school)</span></div>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <div class="plain-list">
+      <div>Confluent Data Streaming Engineer – Apache Flink (2026)</div>
+      <div>MongoDB SI Associate (2025)</div>
+    </div>
+    <h2 class="sub">Languages</h2>
+    <div>Portuguese (native), English (advanced)</div>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div><b>Languages:</b> Python (PySpark, Pandas, Polars, DuckDB), Scala, Java, SQL, COBOL, Rust, Shell/Bash</div>
+    <div><b>Processing:</b> Spark (batch/streaming), Flink, Databricks, Photon, DataFusion Comet, Glue, EMR, EC2 spot, Lambda, Snowflake, dbt, Sqoop, CDC</div>
+    <div><b>Messaging:</b> Kafka, MSK, SQS, RabbitMQ, Redpanda</div>
+    <div><b>Orchestration:</b> Airflow, MWAA, Composer, EventBridge, Step Functions, Control-M, NiFi, Databricks DLT and Workflows</div>
+    <div><b>Lakehouse:</b> Delta Lake, Iceberg, Unity Catalog, Glue Catalog, S3, Hadoop, Kudu, BigQuery, Cloud Storage, Parquet, Avro, medallion</div>
+    <div><b>Databases:</b> Aurora/RDS, PostgreSQL, MySQL, DynamoDB, MongoDB, DocumentDB, Oracle, IBM DB2</div>
+    <div><b>Infra &amp; DevOps:</b> Terraform, Terragrunt, CloudFormation, IAM, Secrets Manager, CI/CD (Cockpit, Bitbucket), GitLab, Linux</div>
+    <div><b>Analytics &amp; Observability:</b> Athena, Hive, Impala, Hue, Datadog, Grafana, CloudWatch, Metabase, Power BI, ElasticSearch</div>
+  </div>
+</section>
+</body>
+</html>
