@@ -321,6 +321,13 @@ export const en: SiteContent = {
   },
   footer: {
     rights: 'All rights reserved.',
+    watch: 'de olho 👀',
+  },
+  watch: {
+    title: 'De olho 👀',
+    intro: 'Who stopped by, which pages they read and what they clicked, straight from the analytics dashboard.',
+    open: 'Open on Umami',
+    unset: 'No public dashboard is configured for this build.',
   },
   projects: {
     viewRepo: 'View repo',

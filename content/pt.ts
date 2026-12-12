@@ -324,6 +324,13 @@ export const pt: SiteContent = {
   },
   footer: {
     rights: 'Todos os direitos reservados.',
+    watch: 'de olho 👀',
+  },
+  watch: {
+    title: 'De olho 👀',
+    intro: 'Quem passou por aqui, quais páginas leu e no que clicou, direto do painel de métricas.',
+    open: 'Abrir no Umami',
+    unset: 'Nenhum painel público está configurado neste build.',
   },
   projects: {
     viewRepo: 'Ver repositório',
