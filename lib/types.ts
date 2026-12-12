@@ -162,6 +162,17 @@ export interface SiteContent {
   };
   footer: {
     rights: string;
+    /** The hidden link to the analytics page, at the far end of the footer. */
+    watch: string;
+  };
+  /** The analytics page behind the footer's hidden link. */
+  watch: {
+    title: string;
+    intro: string;
+    /** Link that opens the dashboard on Umami itself, in a new tab. */
+    open: string;
+    /** Shown instead of the dashboard when no share URL is configured. */
+    unset: string;
   };
   projects: {
     viewRepo: string;

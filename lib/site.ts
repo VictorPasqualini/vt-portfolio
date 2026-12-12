@@ -102,6 +102,18 @@ export const AWS_COURSE_CERTIFICATES = {
 export const AWS_BADGE_ART = '/badges/aws-ai-business-strategist.svg';
 
 /**
+ * Umami's public, read-only share link for the site's dashboard, shown on the
+ * hidden /[locale]/de-olho page. It is public by design (anyone with it can
+ * only view), so the live link is the default here and the environment
+ * variable only overrides it. See .env.example.
+ */
+export const ANALYTICS_SHARE_URL =
+  process.env.NEXT_PUBLIC_ANALYTICS_SHARE_URL || 'https://cloud.umami.is/share/5eMuH8QT3Nmi4ayq';
+
+/** Path of the analytics page, under each locale. */
+export const WATCH_PATH = 'de-olho';
+
+/**
  * The résumé PDF for a locale, under public/resumes. Two places link to it —
  * the hero and the header — and the filenames are not a pattern, so they are
  * resolved here instead of being spelled out at each call site.

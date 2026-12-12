@@ -55,6 +55,8 @@ Off unless configured. Set `NEXT_PUBLIC_ANALYTICS_SRC` (plus `NEXT_PUBLIC_ANALYT
 
 Besides visitors and page views, which the script counts on its own, clicks are reported as custom events: any link or button that spreads `track(event, label, source)` from `lib/track.ts` is picked up by one delegated listener (`components/ClickTracker.tsx`). The events in use are listed in `docs/ARCHITECTURE.md`.
 
+Umami's public share link (in `lib/site.ts`, overridable with `NEXT_PUBLIC_ANALYTICS_SHARE_URL`) backs the hidden analytics page: a faint "de olho 👀" link at the end of the footer opens `/<locale>/de-olho`, which embeds that dashboard (noindex, not in the sitemap).
+
 ## Roadmap
 
 See [BACKLOG.md](BACKLOG.md) — includes the planned letter-curtain hero animation and more.
