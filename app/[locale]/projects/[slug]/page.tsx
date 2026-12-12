@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CaseStudyView from '@/components/CaseStudyView';
-import HurcaneAgent from '@/components/HurcaneAgent';
 import { caseStudies, getCaseStudy } from '@/content/case-studies';
 import { projects } from '@/content/projects';
 import { en } from '@/content/en';
@@ -103,7 +102,6 @@ export default function CaseStudyPage({ params }: { params: { locale: string; sl
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }} />
       <CaseStudyView project={project} study={study} next={next} />
-      <HurcaneAgent />
     </LocaleProvider>
   );
 }

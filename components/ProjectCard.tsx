@@ -5,6 +5,7 @@ import { useLocale } from '@/lib/i18n-context';
 import { ArrowRightIcon, GithubIcon, GlobeIcon } from '@/lib/icons';
 import type { ProjectData } from '@/lib/types';
 import ProjectCover from './ProjectCover';
+import { track } from '@/lib/track';
 
 /**
  * The repo and site links, as icon buttons. They are the two links every card
@@ -44,6 +45,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
             // opens the case study.
             <a
               href={`/${locale}/projects/${project.slug}`}
+              {...track('project-case-study', project.slug, 'card')}
               className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-accent underline decoration-accent/30 underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:decoration-accent"
             >
               {t.projects.caseStudy}
@@ -56,6 +58,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
           <div className="flex items-center gap-2">
             <a
               href={project.githubUrl}
+              {...track('project-repo', project.slug, 'card')}
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.name}: ${t.projects.viewRepo}`}
@@ -67,6 +70,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
             {project.homepage && (
               <a
                 href={project.homepage}
+                {...track('project-website', project.slug, 'card')}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${project.name}: ${t.projects.website}`}

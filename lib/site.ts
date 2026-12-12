@@ -102,17 +102,6 @@ export const AWS_COURSE_CERTIFICATES = {
 export const AWS_BADGE_ART = '/badges/aws-ai-business-strategist.svg';
 
 /**
- * Hurcane agent embedded by components/HurcaneAgent.tsx — one per locale, since
- * each agent is configured to answer in its own language. The ids are visible in
- * the page anyway (the widget puts them in an iframe URL), so they are constants
- * rather than environment variables.
- */
-export const HURCANE_AGENT_IDS: Record<Locale, string> = {
-  en: 'pasu-1788828686223',
-  pt: 'pasu-1788825510599',
-};
-
-/**
  * The résumé PDF for a locale, under public/resumes. Two places link to it —
  * the hero and the header — and the filenames are not a pattern, so they are
  * resolved here instead of being spelled out at each call site.

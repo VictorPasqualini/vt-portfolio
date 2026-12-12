@@ -7,6 +7,7 @@ import type { CaseSample, CaseShot, CaseStudy, ProjectData } from '@/lib/types';
 import Footer from './Footer';
 import Lightbox from './Lightbox';
 import Nav from './Nav';
+import { track } from '@/lib/track';
 
 /**
  * Case study copy is plain text with exactly one piece of markup: backticks
@@ -67,6 +68,7 @@ function Shot({ shot }: { shot: CaseShot }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
+        {...track('case-image-expand', shot.caption)}
         aria-label={`${t.viewer.expand}: ${shot.caption}`}
         className="group relative block w-full cursor-zoom-in overflow-hidden rounded-card border border-line/10 bg-surface transition-colors hover:border-fg/30"
       >
@@ -124,6 +126,7 @@ export default function CaseStudyView({
       <main className="mx-auto max-w-wide px-6">
         <a
           href={`${home}#projects`}
+          {...track('case-back', project.slug)}
           className="inline-flex items-center gap-2 py-6 font-mono text-xs uppercase tracking-[0.14em] text-fg-3 transition-colors hover:text-fg"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -153,12 +156,12 @@ export default function CaseStudyView({
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY}>
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY} {...track('project-repo', project.slug, 'case-study')}>
                     <GithubIcon className="h-4 w-4" />
                     {t.projects.viewRepo}
                   </a>
                   {project.homepage && (
-                    <a href={project.homepage} target="_blank" rel="noreferrer" className={CTA_GHOST}>
+                    <a href={project.homepage} target="_blank" rel="noreferrer" className={CTA_GHOST} {...track('project-website', project.slug, 'case-study')}>
                       <ExternalLinkIcon className="h-4 w-4" />
                       {t.projects.website}
                     </a>
@@ -228,6 +231,7 @@ export default function CaseStudyView({
             {next && (
               <a
                 href={`${home}/projects/${next.project.slug}`}
+                {...track('case-next', next.project.slug)}
                 className="group mt-4 block overflow-hidden rounded-card border border-line/10 transition-colors hover:border-fg/25"
               >
                 <span

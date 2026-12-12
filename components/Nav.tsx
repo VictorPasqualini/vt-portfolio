@@ -5,6 +5,7 @@ import { useLocale } from '@/lib/i18n-context';
 import { useTheme } from '@/lib/theme-context';
 import { DownloadIcon, SunIcon, MoonIcon } from '@/lib/icons';
 import { resumeFor } from '@/lib/site';
+import { track } from '@/lib/track';
 
 const LINKS = [
   { id: 'about', key: 'about' as const },
@@ -88,6 +89,7 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
                 key={link.id}
                 href={`${onHome ? '' : home}#${link.id}`}
                 aria-current={isActive ? 'true' : undefined}
+                {...track('nav', link.id, onHome ? 'home' : 'case-study')}
                 className={`relative py-1 transition-colors ${isActive ? 'text-fg' : 'text-fg-2 hover:text-fg'}`}
               >
                 {t.nav[link.key]}
@@ -113,6 +115,7 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
           <a
             href={resumeFor(locale)}
             download
+            {...track('resume-download', locale, 'nav')}
             // Below lg the label reads CV, which a screen reader would spell
             // out letter by letter, so the name is written in full here.
             aria-label={`${t.nav.resume} (PDF)`}
@@ -127,6 +130,7 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
             role="switch"
             aria-checked={theme === 'dark'}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            {...track('theme-toggle', theme === 'dark' ? 'light' : 'dark')}
             aria-label={
               theme === 'dark'
                 ? locale === 'pt'
@@ -153,6 +157,7 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
             role="switch"
             aria-checked={locale === 'pt'}
             onClick={() => setLocale(locale === 'en' ? 'pt' : 'en')}
+            {...track('locale-toggle', locale === 'en' ? 'pt' : 'en')}
             aria-label={locale === 'en' ? 'English active, switch to Portuguese' : 'Português ativo, mudar para inglês'}
             className="relative flex h-7 w-[52px] shrink-0 items-center rounded-full border border-line/15 bg-surface text-[10px] font-semibold transition-colors"
           >

@@ -47,6 +47,27 @@ lib/site.ts           absolute site URL, locale list, social/contact URLs — th
 
 `components/Analytics.tsx` renders a single `<Script>` and only when `NEXT_PUBLIC_ANALYTICS_SRC` is set at build time; otherwise it returns `null` and the site makes no third-party requests at all. It passes both Umami's `data-website-id` and Plausible's `data-domain`, and each script ignores the attribute it doesn't know, so switching providers is a change of environment variables rather than of code.
 
+Clicks are custom events. An element opts in by spreading `track(event, label?, source?)` from `lib/track.ts`, which only sets `data-track`, `data-track-label` and `data-track-source`. `components/ClickTracker.tsx`, mounted by `Analytics` only when a provider is configured, listens for clicks on the document in the capture phase, finds the nearest `[data-track]` and calls `umami.track(event, props)` or `plausible(event, { props })`, with `label`, `source` and the `locale` read from the URL as props. With analytics off nothing listens and the attributes do nothing.
+
+| Event | Label | Source |
+| --- | --- | --- |
+| `resume-download` | locale | `hero`, `nav` |
+| `social` | `github`, `linkedin`, `whatsapp` | `hero`, `contact` |
+| `email` | `mailto`, `copy` | `contact` |
+| `nav` | section id | `home`, `case-study` |
+| `scroll-down` | | `hero` |
+| `theme-toggle` | theme switched to | |
+| `locale-toggle` | locale switched to | |
+| `job-toggle` | company | |
+| `company-link` | company | |
+| `certification` | issuer and name | |
+| `badge-group` | issuer | |
+| `badge` | badge name | |
+| `project-case-study` | project slug | `card` |
+| `project-repo`, `project-website` | project slug | `card`, `case-study` |
+| `case-back`, `case-next` | project slug | |
+| `case-image-expand` | screenshot caption | |
+
 Every section component is a client component (`'use client'`) that calls `useLocale()` and reads its copy from `t`. There is no per-key translation function (`t('foo.bar')`) — instead each locale file is a fully-typed `SiteContent` object (see `lib/types.ts`), so a missing translation is a TypeScript compile error, not a silent runtime fallback.
 
 Project descriptions are the one exception: `content/projects.ts` keeps `description: { en, pt }` inline per project, since project data (language, topics, stars) is locale-independent and only the description needs both languages.
