@@ -53,6 +53,8 @@ Set `NEXT_PUBLIC_SITE_URL` in the project's environment variables before the fir
 
 Off unless configured. Set `NEXT_PUBLIC_ANALYTICS_SRC` (plus `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` for Umami or `NEXT_PUBLIC_ANALYTICS_DOMAIN` for Plausible) and `components/Analytics.tsx` injects that one script; with the variable unset, no third-party request is made at all. See `.env.example`.
 
+Besides visitors and page views, which the script counts on its own, clicks are reported as custom events: any link or button that spreads `track(event, label, source)` from `lib/track.ts` is picked up by one delegated listener (`components/ClickTracker.tsx`). The events in use are listed in `docs/ARCHITECTURE.md`.
+
 ## Roadmap
 
 See [BACKLOG.md](BACKLOG.md) — includes the planned letter-curtain hero animation and more.

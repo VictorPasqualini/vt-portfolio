@@ -5,6 +5,7 @@ import { ChevronDownIcon, ExternalLinkIcon } from '@/lib/icons';
 import type { SkillBadge } from '@/lib/types';
 import Section from './Section';
 import SkillMark from './SkillMark';
+import { track } from '@/lib/track';
 
 /**
  * The skill badges folded into one card per issuer.
@@ -128,7 +129,7 @@ function BadgeGroupCard({ group, count }: { group: BadgeGroup; count: string }) 
 
   return (
     <details className={`group ${CARD} open:border-fg/25`}>
-      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden" {...track('badge-group', group.issuer)}>
         <CardHead
           arts={arts}
           title={group.issuer}
@@ -144,6 +145,7 @@ function BadgeGroupCard({ group, count }: { group: BadgeGroup; count: string }) 
               href={badge.url}
               target="_blank"
               rel="noreferrer"
+              {...track('badge', badge.name)}
               className="group/row -mx-2 flex items-center gap-3 rounded-card px-2 py-1.5 transition-colors hover:bg-surface"
             >
               {showRowArt && (
@@ -172,7 +174,7 @@ function BadgeGroupCard({ group, count }: { group: BadgeGroup; count: string }) 
  */
 function SingleBadgeCard({ badge }: { badge: SkillBadge }) {
   return (
-    <a href={badge.url} target="_blank" rel="noreferrer" className={`group block ${CARD}`}>
+    <a href={badge.url} target="_blank" rel="noreferrer" className={`group block ${CARD}`} {...track('badge', badge.name)}>
       <CardHead
         arts={[badge.art]}
         title={badge.name}

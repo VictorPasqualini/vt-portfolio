@@ -5,6 +5,7 @@ import { useLocale } from '@/lib/i18n-context';
 import { ChevronDownIcon, DownloadIcon, GithubIcon, LinkedinIcon, MapPinIcon, WhatsappIcon } from '@/lib/icons';
 import { GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL, resumeFor } from '@/lib/site';
 import LetterCurtain from './LetterCurtain';
+import { track } from '@/lib/track';
 
 const SOCIAL_CLASS =
   'flex items-center gap-2 rounded-full border border-line/15 px-4 py-2 text-fg-2 transition-colors hover:border-fg hover:text-fg';
@@ -63,20 +64,21 @@ export default function Hero() {
             <a
               href={resumeFile}
               download
+              {...track('resume-download', locale, 'hero')}
               className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 font-medium text-accent-fg transition-opacity hover:opacity-90"
             >
               <DownloadIcon className="h-4 w-4" />
               {t.nav.resume} (PDF)
             </a>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS}>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS} {...track('social', 'github', 'hero')}>
               <GithubIcon className="h-4 w-4" />
               GitHub
             </a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS}>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS} {...track('social', 'linkedin', 'hero')}>
               <LinkedinIcon className="h-4 w-4" />
               LinkedIn
             </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={SOCIAL_CLASS} {...track('social', 'whatsapp', 'hero')}>
               <WhatsappIcon className="h-4 w-4" />
               WhatsApp
             </a>
@@ -126,6 +128,7 @@ export default function Hero() {
           <a
             href="#about"
             aria-label={t.nav.about}
+            {...track('scroll-down', undefined, 'hero')}
             className="flex h-8 w-8 items-center justify-center rounded-full border border-line/15 transition-colors hover:border-fg/40 hover:text-fg"
           >
             <ChevronDownIcon className="h-4 w-4 motion-safe:animate-bounce" />

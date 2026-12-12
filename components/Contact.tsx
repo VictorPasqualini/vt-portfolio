@@ -7,6 +7,7 @@ import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCALE_TAGS, WHATSAPP_URL } fr
 import type { Locale } from '@/lib/types';
 import Footer from './Footer';
 import Section from './Section';
+import { track } from '@/lib/track';
 
 /** Where the clock in the aside is telling the time for. */
 const TIME_ZONE = 'America/Sao_Paulo';
@@ -33,7 +34,7 @@ function Channel({
   icon: (props: { className?: string }) => JSX.Element;
 }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={PILL}>
+    <a href={href} target="_blank" rel="noreferrer" className={PILL} {...track('social', label.toLowerCase(), 'contact')}>
       <Icon className="h-4 w-4" />
       {label}
     </a>
@@ -136,6 +137,7 @@ export default function Contact() {
         <div className="flex items-center rounded-full border border-line/15 transition-colors hover:border-fg/50">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
+            {...track('email', 'mailto', 'contact')}
             className="min-w-0 truncate py-2 pl-4 pr-3 transition-colors hover:text-accent"
           >
             {CONTACT_EMAIL}
@@ -143,6 +145,7 @@ export default function Contact() {
           <button
             type="button"
             onClick={copyEmail}
+            {...track('email', 'copy', 'contact')}
             title={copied ? t.contact.copied : t.contact.copy}
             className="flex items-center gap-1.5 self-stretch border-l border-line/15 py-2 pl-3 pr-4 text-fg-3 transition-colors hover:text-fg"
           >

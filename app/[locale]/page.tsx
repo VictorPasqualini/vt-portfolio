@@ -6,7 +6,6 @@ import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import Education from '@/components/Education';
 import Contact from '@/components/Contact';
-import HurcaneAgent from '@/components/HurcaneAgent';
 import AutumnLeaves from '@/components/AutumnLeaves';
 import { en } from '@/content/en';
 import { pt } from '@/content/pt';
@@ -127,7 +126,6 @@ export default function LocalePage({ params }: { params: { locale: string } }) {
       </main>
       {/* Falls from section 01 onwards; the hero stays clear. */}
       <AutumnLeaves />
-      <HurcaneAgent />
     </LocaleProvider>
   );
 }

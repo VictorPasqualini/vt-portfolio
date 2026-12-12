@@ -6,6 +6,7 @@ import { useLocale } from '@/lib/i18n-context';
 import { ChevronDownIcon, ExternalLinkIcon } from '@/lib/icons';
 import type { Certification, ExperienceEntry } from '@/lib/types';
 import Section from './Section';
+import { track } from '@/lib/track';
 
 const LINK_CLASS = 'inline-flex items-center gap-1 text-fg-2 transition-colors hover:text-accent';
 
@@ -153,6 +154,7 @@ function CertificationRow({ cert, issuer }: { cert: Certification; issuer: strin
         href={cert.url}
         target="_blank"
         rel="noreferrer"
+        {...track('certification', `${issuer} ${cert.name}`)}
         // The issuer is in the group header, not in the link text: put it back
         // for anyone reading the links out of context, unless the name already
         // opens with the issuer's first word, as a product-named credential such
@@ -217,6 +219,7 @@ function Row({ job, viaWord, defaultOpen = false }: { job: ExperienceEntry; viaW
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
+        {...track('job-toggle', job.company)}
         aria-expanded={open}
         aria-controls={panelId}
         className="group grid w-full grid-cols-[1fr_auto] items-start gap-x-6 gap-y-1.5 py-5 text-left"
@@ -265,13 +268,13 @@ function Row({ job, viaWord, defaultOpen = false }: { job: ExperienceEntry; viaW
             {(job.companyUrl || job.viaCompanyUrl) && (
               <div className="mt-5 flex flex-wrap gap-5 text-sm">
                 {job.companyUrl && (
-                  <a href={job.companyUrl} target="_blank" rel="noreferrer" className={LINK_CLASS}>
+                  <a href={job.companyUrl} target="_blank" rel="noreferrer" className={LINK_CLASS} {...track('company-link', job.company)}>
                     {job.company}
                     <ExternalLinkIcon className="h-3.5 w-3.5" />
                   </a>
                 )}
                 {job.viaCompany && job.viaCompanyUrl && (
-                  <a href={job.viaCompanyUrl} target="_blank" rel="noreferrer" className={LINK_CLASS}>
+                  <a href={job.viaCompanyUrl} target="_blank" rel="noreferrer" className={LINK_CLASS} {...track('company-link', job.viaCompany)}>
                     {job.viaCompany}
                     <ExternalLinkIcon className="h-3.5 w-3.5" />
                   </a>
