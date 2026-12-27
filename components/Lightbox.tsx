@@ -257,6 +257,7 @@ export default function Lightbox({ src, alt, onClose }: { src: string; alt: stri
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          data-letters="off"
           ref={imageRef}
           src={src}
           alt={alt}

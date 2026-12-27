@@ -46,7 +46,7 @@ export default function Hero() {
 
               Sized in vw so it still fills the column on a phone and stops
               growing before it outruns the 1080px measure on a wide screen. */}
-          <h1 className="text-[clamp(3.25rem,9.5vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.05em]">
+          <h1 data-letters="name" className="text-[clamp(3.25rem,9.5vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.05em]">
             {t.meta.firstName}
             <br />
             <span className="text-accent">{t.meta.lastName}</span>
@@ -95,7 +95,7 @@ export default function Hero() {
             buttons all still land on the first screen. The order is visual
             only: in the markup the name comes first, which is the order a
             screen reader and a crawler read. */}
-        <div className="relative order-first mx-auto w-40 shrink-0 sm:w-72 lg:order-none lg:mx-0 lg:w-[22rem]">
+        <div data-letters="portrait" className="relative order-first mx-auto w-40 shrink-0 sm:w-72 lg:order-none lg:mx-0 lg:w-[22rem]">
           <span aria-hidden className="absolute -inset-3 rounded-full border border-accent/50" />
           {/* The disc is filled: the subject is cut out on transparency, and
               without a fill the curtain would run through the portrait rather

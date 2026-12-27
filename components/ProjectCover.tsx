@@ -36,6 +36,8 @@ function coverMarks(stack: readonly string[]): string[] {
 export default function ProjectCover({ project }: { project: ProjectData }) {
   return (
     <div
+      data-letters="cover"
+      data-accent={project.accent.join(',')}
       className="relative h-24 shrink-0 overflow-hidden sm:h-32"
       style={{ background: `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})` }}
     >
@@ -44,6 +46,7 @@ export default function ProjectCover({ project }: { project: ProjectData }) {
           name stays the thing you read. */}
       <span
         aria-hidden
+        data-cover-dots
         className="absolute inset-0 opacity-20"
         style={{
           backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)',

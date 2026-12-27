@@ -109,6 +109,8 @@ export interface SiteContent {
     education: string;
     contact: string;
     resume: string;
+    /** Accessible name of the switch that redraws the site in characters. */
+    letterStyle: string;
   };
   hero: {
     /**

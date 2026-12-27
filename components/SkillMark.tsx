@@ -48,6 +48,7 @@ export default function SkillMark({
       <img
         src={icon.src}
         alt=""
+        data-mark
         loading="lazy"
         className={`shrink-0 object-contain ${invert ? 'brightness-0 invert' : ''} ${className}`}
       />

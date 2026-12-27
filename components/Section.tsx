@@ -42,7 +42,7 @@ export default function Section({
     // so a short section reads as a spread instead of as a half-empty band.
     <section
       id={id}
-      className={`flex min-h-[calc(100svh-var(--header-h))] flex-col border-t border-line/10 ${band ? 'bg-surface' : ''}`}
+      className={`relative flex min-h-[calc(100svh-var(--header-h))] flex-col border-t border-line/10 ${band ? 'bg-surface' : ''}`}
     >
       {/* Tighter when a footer shares the band: the section is one screen tall
           and the footer is inside it, so the usual padding would push the small

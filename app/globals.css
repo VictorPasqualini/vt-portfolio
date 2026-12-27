@@ -89,3 +89,166 @@ section[id] {
   mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%);
 }
+
+/* The letter style: the same page, drawn in characters.
+
+   lib/letters/engine.ts draws pictures, icons and headings as letters and hands
+   each one back as an image in --art, marking the element with data-art. The
+   rules here swap that in for the original, put characters where the borders
+   were, and set the running text in mono. Nothing below changes the normal
+   style: every selector starts from html[data-style='letters']. */
+html[data-style='letters'] body {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: -0.02em;
+}
+
+/* Mono runs wider, and the header is the one row that cannot wrap. */
+@media (max-width: 639px) {
+  html[data-style='letters'] header a:first-child {
+    font-size: 11px;
+  }
+  html[data-style='letters'] #contact a[href^='mailto:'] {
+    font-size: 11px;
+    padding-inline: 12px 8px;
+  }
+}
+
+/* The big type keeps the sans outline: the letters fill it. */
+html[data-style='letters'] :is(h1, h2, [data-letters='text']) {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html[data-style='letters'] *:not(.letters-live) {
+  border-radius: 0 !important;
+}
+
+/* Let the ground of faint signs show through the tinted bands. */
+html[data-style='letters'] section.bg-surface {
+  background-color: rgb(var(--surface) / 0.72);
+}
+
+/* Type: transparent fill rather than transparent colour, because the engine
+   still reads the real colour from it. */
+html[data-style='letters'] :is([data-art='text'], [data-art='name']) {
+  position: relative;
+}
+html[data-style='letters'] :is([data-art='text'], [data-art='name']),
+html[data-style='letters'] :is([data-art='text'], [data-art='name']) * {
+  -webkit-text-fill-color: transparent;
+}
+html[data-style='letters'] [data-art='text']::before {
+  content: '';
+  position: absolute;
+  inset: -0.25em;
+  background: var(--art) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.letters-live {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+
+.letters-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pictures: the image itself is pushed out of its own box. */
+html[data-style='letters'] img[data-art='image'] {
+  object-position: -9999px 0;
+  background: var(--art) center / 100% 100% no-repeat;
+}
+html[data-style='letters'] svg[data-art] > * {
+  visibility: hidden;
+}
+html[data-style='letters'] svg[data-art='image'] {
+  background: var(--art) center / 100% 100% no-repeat;
+}
+/* Small icons are one or two characters, used as a mask to keep the text colour. */
+html[data-style='letters'] svg[data-art='glyph'] {
+  background: currentColor;
+  -webkit-mask: var(--art) center / 100% 100% no-repeat;
+  mask: var(--art) center / 100% 100% no-repeat;
+}
+
+html[data-style='letters'] [data-art='portrait'] .letters-live {
+  background: rgb(20 13 10);
+  border-radius: 50%;
+}
+html[data-style='letters'] [data-art='portrait'] > :not(.letters-live) {
+  opacity: 0;
+}
+
+html[data-style='letters'] [data-art='cover'] {
+  background: var(--art) center / 100% 100% no-repeat, rgb(20 13 10) !important;
+}
+html[data-style='letters'] [data-cover-dots] {
+  display: none;
+}
+
+/* Marks need more room than a crisp logo does before they read as letters. */
+html[data-style='letters'] #skills :is([data-mark], svg.h-5) {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+html[data-style='letters'] [data-letters='cover'] :is([data-mark], svg.h-5) {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Borders. The characters straddle the line the border was on. */
+html[data-style='letters'] :is(.border, .rounded-card.border) {
+  border-image: var(--frame) 30 / 10px / 4px round;
+}
+html[data-style='letters'] :is(a, button).border:hover,
+html[data-style='letters'] :is(article, details, a).rounded-card:hover {
+  border-image-source: var(--frame-on);
+}
+html[data-style='letters'] .border-t:not(.first\:border-t-0:first-child),
+html[data-style='letters'] .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-image: var(--rule) 30 0 0 / 10px 0 0 / 4px 0 0 round;
+}
+html[data-style='letters'] .border-b {
+  border-image: var(--rule) 0 0 30 / 0 0 10px / 0 0 4px round;
+}
+html[data-style='letters'] .border-y {
+  border-image: var(--rule) 30 0 / 10px 0 / 4px 0 round;
+}
+
+/* Hairlines drawn as filled spans. */
+html[data-style='letters'] .h-px {
+  background: none;
+  border-top: 1px solid transparent;
+  border-image: var(--frame-on) 30 0 0 / 10px 0 0 / 4px 0 0 round;
+}
+html[data-style='letters'] .h-px[class*='bg-line'] {
+  border-image-source: var(--rule);
+}
+
+/* A tag is a word in brackets. */
+html[data-style='letters'] span.rounded-full.border {
+  border-color: transparent;
+  border-image: none;
+  padding-inline: 0;
+}
+html[data-style='letters'] span.rounded-full.border::before {
+  content: '[';
+  color: rgb(var(--accent));
+}
+html[data-style='letters'] span.rounded-full.border::after {
+  content: ']';
+  color: rgb(var(--accent));
+}
+
+/* Filled buttons become a fuller frame around accent text. */
+html[data-style='letters'] a.rounded-full:is(.bg-accent, .bg-fg) {
+  border: 1px solid transparent;
+  border-image: var(--frame-on) 30 / 10px / 4px round;
+  background: rgb(var(--accent) / 0.14);
+  color: rgb(var(--accent));
+}

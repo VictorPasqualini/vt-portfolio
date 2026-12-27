@@ -5,6 +5,7 @@ import { useLocale } from '@/lib/i18n-context';
 import { CheckIcon, CopyIcon, GithubIcon, LinkedinIcon, MapPinIcon, WhatsappIcon } from '@/lib/icons';
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, LOCALE_TAGS, WHATSAPP_URL } from '@/lib/site';
 import type { Locale } from '@/lib/types';
+import ContactSpider from './ContactSpider';
 import Footer from './Footer';
 import Section from './Section';
 import { track } from '@/lib/track';
@@ -38,6 +39,19 @@ function Channel({
       <Icon className="h-4 w-4" />
       {label}
     </a>
+  );
+}
+
+/** Marks the coffee in the headline: it is where the spider rests, so she has to find it. */
+function withCup(line: string) {
+  const [before, after] = line.split('☕');
+  if (after === undefined) return line;
+  return (
+    <>
+      {before}
+      <span data-cup>☕</span>
+      {after}
+    </>
   );
 }
 
@@ -99,10 +113,10 @@ export default function Contact() {
           thing. */}
       <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end md:gap-16">
         <div className="flex max-w-3xl flex-col gap-6">
-          <p className="text-[clamp(2rem,5.5vw,4rem)] font-medium leading-[0.98] tracking-[-0.04em]">
+          <p data-letters="text" className="text-[clamp(2rem,5.5vw,4rem)] font-medium leading-[0.98] tracking-[-0.04em]">
             {t.contact.headline.map((line, index) => (
               <span key={line} className="block">
-                {index === t.contact.headline.length - 1 ? <span className="text-accent">{line}</span> : line}
+                {index === t.contact.headline.length - 1 ? <span className="text-accent">{withCup(line)}</span> : line}
               </span>
             ))}
           </p>
@@ -122,7 +136,7 @@ export default function Contact() {
           </span>
           {/* Tabular figures: proportional ones make the whole clock jump
               sideways every time a 1 comes or goes. */}
-          <span className="font-mono text-[clamp(2.5rem,6vw,3.5rem)] font-medium leading-none tracking-tight tabular-nums">
+          <span data-letters="text" className="font-mono text-[clamp(2.5rem,6vw,3.5rem)] font-medium leading-none tracking-tight tabular-nums">
             {localTime ?? '--:--'}
           </span>
           <span className={ASIDE_LABEL}>{t.contact.localTime}</span>
@@ -134,7 +148,7 @@ export default function Contact() {
             link, the copy control sits behind a hairline in the same pill. A
             button cannot be nested inside an anchor, which is why this one is
             assembled by hand instead of going through Channel. */}
-        <div className="flex items-center rounded-full border border-line/15 transition-colors hover:border-fg/50">
+        <div className="flex max-w-full items-center rounded-full border border-line/15 transition-colors hover:border-fg/50">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             {...track('email', 'mailto', 'contact')}
@@ -147,7 +161,7 @@ export default function Contact() {
             onClick={copyEmail}
             {...track('email', 'copy', 'contact')}
             title={copied ? t.contact.copied : t.contact.copy}
-            className="flex items-center gap-1.5 self-stretch border-l border-line/15 py-2 pl-3 pr-4 text-fg-3 transition-colors hover:text-fg"
+            className="flex shrink-0 items-center gap-1.5 self-stretch border-l border-line/15 py-2 pl-3 pr-4 text-fg-3 transition-colors hover:text-fg"
           >
             {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
             <span className="text-xs" aria-live="polite">
@@ -159,6 +173,8 @@ export default function Contact() {
         <Channel href={GITHUB_URL} label="GitHub" icon={GithubIcon} />
         <Channel href={WHATSAPP_URL} label="WhatsApp" icon={WhatsappIcon} />
       </div>
+
+      <ContactSpider />
     </Section>
   );
 }

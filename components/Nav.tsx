@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useLocale } from '@/lib/i18n-context';
+import { useStyle } from '@/lib/style-context';
 import { useTheme } from '@/lib/theme-context';
 import { DownloadIcon, SunIcon, MoonIcon } from '@/lib/icons';
 import { resumeFor } from '@/lib/site';
@@ -27,6 +28,7 @@ const HERO_ID = 'top';
 export default function Nav({ onHome = true, wide = false }: { onHome?: boolean; wide?: boolean }) {
   const { locale, setLocale, t } = useLocale();
   const { theme, setTheme } = useTheme();
+  const { style, toggleStyle } = useStyle();
   const [active, setActive] = useState('');
 
   useEffect(() => {
@@ -70,11 +72,11 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
 
   return (
     <header className="sticky top-0 z-50 h-[var(--header-h)] border-b border-line/10 bg-bg/80 backdrop-blur">
-      <div className={`mx-auto flex ${wide ? 'max-w-wide' : 'max-w-content'} h-full items-center justify-between gap-4 px-6`}>
+      <div className={`mx-auto flex ${wide ? 'max-w-wide' : 'max-w-content'} h-full items-center justify-between gap-2 px-6 sm:gap-4`}>
         {/* The short name: the header is the one row that cannot wrap, and the
             middle name buys nothing here — the hero and the footer still sign
             in full. */}
-        <a href={onHome ? '#top' : home} className="text-sm font-semibold tracking-tight">
+        <a href={onHome ? '#top' : home} className="whitespace-nowrap text-[13px] font-semibold tracking-tight sm:text-sm">
           {t.meta.shortName}
         </a>
         {/* Shown from md up, but tighter until lg: at 768px the name, the five
@@ -105,7 +107,7 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
             );
           })}
         </nav>
-        <div className="flex items-center gap-2 text-sm lg:gap-3">
+        <div className="flex items-center gap-1.5 text-sm sm:gap-2 lg:gap-3">
           {/* The one action the header exists to keep reachable: the hero's
               button scrolls away, this one does not. Same height and shape as
               the two toggles beside it, but painted like their selected knob —
@@ -123,8 +125,34 @@ export default function Nav({ onHome = true, wide = false }: { onHome?: boolean;
           >
             <span className="lg:hidden">CV</span>
             <span className="hidden lg:inline">{t.nav.resume}</span>
-            <DownloadIcon className="h-3.5 w-3.5" />
+            <DownloadIcon className="hidden h-3.5 w-3.5 sm:block" />
           </a>
+          {/* Swaps the site between its normal look and the one drawn in
+              characters. The change spreads from the middle of this button. On a
+              phone only the knob is left, or the name beside it would wrap. */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={style === 'letters'}
+            onClick={(event) => {
+              const box = event.currentTarget.getBoundingClientRect();
+              toggleStyle({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+            }}
+            {...track('style-toggle', style === 'letters' ? 'normal' : 'letters')}
+            aria-label={t.nav.letterStyle}
+            title={t.nav.letterStyle}
+            className="relative flex h-7 w-7 shrink-0 items-center rounded-full border border-line/15 bg-surface text-[10px] font-semibold transition-colors sm:w-[52px]"
+          >
+            <span className="absolute left-1.5 hidden text-fg-4 sm:inline">Aa</span>
+            <span className="absolute right-2 hidden font-mono text-fg-4 sm:inline">#</span>
+            <span
+              className={`absolute left-px flex h-6 w-6 items-center justify-center rounded-full bg-fg text-bg shadow-sm transition-transform duration-200 ease-out sm:left-0.5 ${
+                style === 'letters' ? 'font-mono sm:translate-x-6' : 'translate-x-0'
+              }`}
+            >
+              {style === 'letters' ? '#' : 'Aa'}
+            </span>
+          </button>
           <button
             type="button"
             role="switch"
