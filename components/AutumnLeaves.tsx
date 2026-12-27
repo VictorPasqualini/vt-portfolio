@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { drawCells, readPalette, sample } from '@/lib/letters/draw';
 
 /**
  * Autumn leaves drifting down the page, from section 01 onwards.
@@ -14,6 +15,9 @@ import { useEffect, useRef } from 'react';
  * Every so often a leaf is swapped for the mark of a tool from the stack (see
  * LOGOS), recoloured as a leaf and
  * falling the same way: an easter egg, so rare.
+ *
+ * In the letter style each leaf is itself drawn with characters, and a little
+ * larger so that they can be made out.
  *
  * Sits under the sticky header (z-40 vs z-50) and is skipped entirely when the
  * visitor prefers reduced motion.
@@ -67,6 +71,10 @@ const LOGO_CHANCE = 1 / 10;
 
 /** Side of the square a logo silhouette is rasterised into, in px. */
 const LOGO_SPRITE = 96;
+
+/** How much larger a leaf made of characters is, and the px each of its cells takes in the sprite. */
+const LETTER_SCALE = 1.7;
+const LETTER_CELL = 6.5;
 
 interface Leaf {
   x: number;
@@ -214,6 +222,28 @@ export default function AutumnLeaves() {
       return sprite;
     };
 
+    // The same silhouettes made of characters, one per outline and colour.
+    const lettered = new Map<string, HTMLCanvasElement>();
+    const letteredFor = (leaf: Leaf) => {
+      const key = `${leaf.logo ?? leaf.shape}|${leaf.color}`;
+      let sprite = lettered.get(key);
+      if (!sprite) {
+        const cells = sample(LOGO_SPRITE, LOGO_SPRITE, LETTER_CELL, null, (sctx) => {
+          if (leaf.logo !== undefined) {
+            sctx.drawImage(spriteFor(leaf.logo, leaf.color), 0, 0);
+            return;
+          }
+          sctx.translate(LOGO_SPRITE / 2, LOGO_SPRITE / 2);
+          sctx.scale(LOGO_SPRITE / 2, LOGO_SPRITE / 2);
+          sctx.fillStyle = leaf.color;
+          sctx.fill(shapes[leaf.shape]);
+        });
+        sprite = drawCells(cells, readPalette().mono, 0.65);
+        lettered.set(key, sprite);
+      }
+      return sprite;
+    };
+
     let width = 0;
     let height = 0;
     let leaves: Leaf[] = [];
@@ -260,6 +290,14 @@ export default function AutumnLeaves() {
       ctx.rotate(leaf.rotation);
       ctx.scale(leaf.size * Math.max(0.15, Math.abs(flip)), leaf.size);
       ctx.globalAlpha = leaf.alpha * (flip < 0 ? 0.75 : 1);
+
+      if (document.documentElement.dataset.style === 'letters') {
+        if (leaf.logo === undefined || logoReady(leaf.logo)) {
+          ctx.drawImage(letteredFor(leaf), -LETTER_SCALE, -LETTER_SCALE, LETTER_SCALE * 2, LETTER_SCALE * 2);
+        }
+        ctx.restore();
+        return;
+      }
 
       if (leaf.logo !== undefined) {
         // Unit square around the centre, matching the leaf paths' unit radius.

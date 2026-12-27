@@ -26,6 +26,7 @@ export const pt: SiteContent = {
     education: 'Formação',
     contact: 'Contato',
     resume: 'Currículo',
+    letterStyle: 'Estilo feito de caracteres',
   },
   hero: {
     tagline:

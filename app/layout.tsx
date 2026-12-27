@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import Analytics from '@/components/Analytics';
 import { en } from '@/content/en';
 import { GITHUB_URL, SITE_URL } from '@/lib/site';
+import { StyleProvider } from '@/lib/style-context';
 import { ThemeProvider } from '@/lib/theme-context';
 import './globals.css';
 
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // so the default theme never flashes light before ThemeProvider hydrates.
     <html lang="en" className={`dark ${sans.variable} ${mono.variable}`}>
       <body className="bg-bg font-sans text-fg antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <StyleProvider>{children}</StyleProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

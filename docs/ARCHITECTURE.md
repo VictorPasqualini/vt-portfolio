@@ -88,6 +88,41 @@ Project card thumbnails are GitHub's auto-generated Open Graph images, derived i
 
 Tailwind CSS utility classes only, no component library. Palette is theme-aware via CSS variables (see Theme section above): dark by default (near-black `#0a0a0a` background, near-white `#f5f5f5` text), with a light theme (`#fff`/`#111`) available via the toggle. A single blue accent (lighter in dark mode for contrast) is reserved for links. Layout is constrained to a `max-w-content` (760px) column, mirroring the reference site's single-column, generous-whitespace look.
 
+## Letter style
+
+The third switch in the header ("Aa / #") redraws the site in characters. It is not a second site: routes, components, markup and content are the same, so nothing has to be kept in sync.
+
+- `lib/style-context.tsx` holds the choice (`normal` or `letters`), saves it in `localStorage` under `vt-portfolio-style` and mirrors it to `data-style` on `<html>`. The code that draws is only downloaded once someone turns the style on.
+- `components/LetterStyle.tsx` is mounted while the style is on. It starts the engine and draws the faint ground of signs behind the page.
+- `lib/letters/engine.ts` finds pictures, icons, headings and project covers, draws the ones near the screen as characters, and hands each back as an image in the CSS variable `--art`, with `data-art` on the element. The name and the portrait are live canvases, because they react to the pointer.
+- `lib/letters/draw.ts` turns an image or a piece of type into a grid of characters.
+- `lib/letters/transition.ts` is the change itself: characters spread from the button, the page swaps underneath, and they clear. With `prefers-reduced-motion` the swap is immediate and nothing moves.
+- `app/globals.css` has the matching rules at the end of the file. The original is hidden only after `data-art` is set, so an element that fails to draw simply stays as it was.
+
+Running text stays real text, set in JetBrains Mono, so it can still be selected, searched and read aloud.
+
+New images, inline SVGs and `h1`/`h2` inside `main` are picked up on their own. Three attributes cover the rest:
+
+- `data-letters="text"` on type that is not a heading but should be drawn like one, and `data-letters="off"` on anything that must stay as it is (the enlarged photo in the lightbox).
+- `data-glyph="↓"` on a small icon, with the one or two characters that stand for it. An icon without it is drawn as a small mosaic, which is unreadable below about 20px.
+
+## Contact spider
+
+Moca lives in the contact section (`components/ContactSpider.tsx`). Her body and gait are in
+`lib/spider/spider.ts`, the webs in `lib/spider/web.ts`; both were ported from the "Aranha na tela"
+demo, without its levels, flies and buttons.
+
+- One canvas over the section, `pointer-events: none`, so links stay clickable. The loop only runs
+  while the section is on screen.
+- She keeps about 200px from the mouse and runs or jumps when it gets within 150px. When choosing
+  where to stop she avoids links first, then text. After 6s without movement she goes back to rest
+  beside the `[data-cup]` span in the headline.
+- Two webs, in opposite corners (both on the right when the links reach the left corner). Clicking
+  or dragging across one tears it, and she reweaves it once the mouse is away.
+- Touch does not lead her: she rests by the coffee, and a tap tears a web.
+- The letter style draws her and the webs in characters. Reduced motion shows a still picture.
+- Her name is `NAME` and her colours are `COLORS`, both at the top of the component.
+
 ## Static export
 
 `next.config.js` sets `output: 'export'` and `images.unoptimized: true` so `npm run build` produces a fully static `out/` directory with no Node server required — deployable to Vercel, GitHub Pages, S3, or anywhere that serves files. Vercel is the host; it detects Next.js and needs no config file in the repo. The static-export constraint is what forces the client-side redirect at `/` and the shared `lang="en"` in the root layout (see the i18n section and BACKLOG.md).
